@@ -50,6 +50,19 @@ export default function Home() {
     }
   }
 
+  function removeGame(){
+    setVideoGames(videoGames.slice(0,videoGames.length - 1))
+  }
+
+  function increasePlayers(){
+    for(let i = 0; i < videoGames.length; i++){
+      const videoGameCopy : VideoGame[] = [...videoGames]
+      videoGameCopy[i].nbPlayers++
+
+      setVideoGames(videoGameCopy)
+    }
+  }
+
   return (
     <div className="w-5xl m-auto mt-2">
 
@@ -151,12 +164,12 @@ export default function Home() {
 
             {/* Exercice 10 : retirer dernier élément tableau */}
             <div className="bg-gray-100 rounded-lg p-2 flex-1">
-              <button className="border-gray-500 border-1 px-2 rounded-sm bg-gray-200 my-2 cursor-pointer active:bg-gray-300">Retirer dernier jeu</button>
+              <button onClick={removeGame} className="border-gray-500 border-1 px-2 rounded-sm bg-gray-200 my-2 cursor-pointer active:bg-gray-300">Retirer dernier jeu</button>
             </div>
 
             {/* Exercice 11 : modifier tous les objets d'un tableau */}
             <div className="bg-gray-100 rounded-lg p-2 flex-1">
-              <button className="border-gray-500 border-1 px-2 rounded-sm bg-gray-200 my-2 cursor-pointer active:bg-gray-300">+1 joueur</button>
+              <button onClick={increasePlayers} className="border-gray-500 border-1 px-2 rounded-sm bg-gray-200 my-2 cursor-pointer active:bg-gray-300">+1 joueur</button>
             </div>
 
           </div>
